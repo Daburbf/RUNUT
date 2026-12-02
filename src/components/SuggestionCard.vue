@@ -4,12 +4,12 @@ import { CATEGORIES } from '../assets/dummyData'
 defineProps({
   issue: { type: Object, required: true },
   selected: Boolean,
+  interactive: { type: Boolean, default: true },
 })
-defineEmits(['pick'])
+defineEmits(['pick', 'apply', 'dismiss'])
 </script>
 
 <template>
-  <!-- Kartu saran tampilan: menampilkan teks asli dan rekomendasi perbaikan dari data dummy -->
   <article
     @click="$emit('pick', issue.id)"
     :class="[
@@ -29,6 +29,32 @@ defineEmits(['pick'])
       <p class="border-2 border-black bg-black px-2 py-1 font-medium text-white" :class="selected && '!border-white'">
         {{ issue.suggestion }}
       </p>
+    </div>
+    <div v-if="interactive" class="mt-3 flex gap-2 pt-1">
+      <button
+        type="button"
+        @click.stop="$emit('apply', issue.id)"
+        :class="[
+          'swiss-snap flex-1 border-2 px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest',
+          selected
+            ? 'border-[#FF3000] bg-[#FF3000] text-white hover:bg-white hover:border-white hover:text-black'
+            : 'border-black bg-black text-white hover:border-[#FF3000] hover:bg-[#FF3000]',
+        ]"
+      >
+        <i class="fa-solid fa-check mr-1"></i>Terapkan
+      </button>
+      <button
+        type="button"
+        @click.stop="$emit('dismiss', issue.id)"
+        :class="[
+          'swiss-snap border-2 px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest',
+          selected
+            ? 'border-white/40 text-white hover:border-white hover:bg-white hover:text-black'
+            : 'border-black bg-white text-black hover:bg-black hover:text-white',
+        ]"
+      >
+        Abaikan
+      </button>
     </div>
   </article>
 </template>

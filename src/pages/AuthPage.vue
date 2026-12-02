@@ -19,7 +19,7 @@ watch(
   }
 )
 
-const login = ref({ email: 'nadia@runut.id', password: 'password123' })
+const login = ref({ email: 'juan@runut.id', password: 'password123' })
 const reg = ref({ name: '', email: '', password: '', confirm: '' })
 const err = ref({})
 
