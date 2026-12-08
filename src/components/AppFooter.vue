@@ -4,7 +4,7 @@ import logoUrl from '/images/logo.svg'
 </script>
 
 <template>
-  <footer class="relative z-10 mt-16 bg-black text-white">
+  <footer class="relative z-10 mt-16 bg-black text-white dark:border-t-2 dark:border-white/15 dark:bg-[#050505]">
     <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3 md:py-16">
       <div>
         <div class="flex items-center gap-2.5">

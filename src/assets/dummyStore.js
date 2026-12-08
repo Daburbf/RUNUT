@@ -20,10 +20,6 @@ export function deleteHistoryDoc(id) {
   historyDocs.value = historyDocs.value.filter((d) => d.id !== id)
 }
 
-export function restoreHistoryDocs() {
-  historyDocs.value = cloneDocs(DOCUMENTS)
-}
-
 export function addHistoryDoc(doc) {
   const existingIdx = historyDocs.value.findIndex(
     (d) => d.title.toLowerCase() === doc.title.toLowerCase() && d.originalText === doc.originalText

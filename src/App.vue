@@ -4,7 +4,7 @@ import AppFooter from './components/AppFooter.vue'
 </script>
 
 <template>
-  <div class="flex min-h-screen flex-col overflow-x-hidden bg-white">
+  <div class="flex min-h-screen flex-col overflow-x-hidden bg-white text-black transition-colors duration-200 dark:bg-black dark:text-white">
     <AppHeader />
     <main class="flex-1">
       <router-view v-slot="{ Component }">

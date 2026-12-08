@@ -60,9 +60,9 @@ function submitRegister() {
 
 <template>
   <section class="mx-auto max-w-5xl px-4 py-10 sm:px-6 md:py-12 lg:py-16">
-    <div class="grid border-4 border-black md:grid-cols-2 lg:grid-cols-[7fr_5fr]">
+    <div class="grid border-4 border-black dark:border-2 dark:border-white/20 md:grid-cols-2 lg:grid-cols-[7fr_5fr]">
       <!-- Panel Kiri (tampil mulai tablet ke atas) -->
-      <div class="swiss-dots hidden flex-col justify-between bg-black p-8 text-white md:flex lg:p-12">
+      <div class="swiss-dots hidden flex-col justify-between bg-black p-8 text-white dark:border-r-2 dark:border-white/20 dark:bg-[#050505] md:flex lg:p-12">
         <div class="flex items-center gap-3">
           <img :src="logoUrl" alt="Logo Runut" class="h-9 w-9 border-2 border-white lg:h-10 lg:w-10" />
           <span class="text-lg font-black uppercase tracking-tighter lg:text-xl">Runut</span>
@@ -80,9 +80,9 @@ function submitRegister() {
       </div>
 
       <!-- Panel Form -->
-      <div class="bg-white p-5 md:p-8 lg:p-12">
-        <div class="mb-5 flex items-center gap-2.5 border-b-2 border-black pb-4 md:hidden">
-          <img :src="logoUrl" alt="Logo Runut" class="h-8 w-8" />
+      <div class="bg-white p-5 dark:bg-[#0A0A0A] md:p-8 lg:p-12">
+        <div class="mb-5 flex items-center gap-2.5 border-b-2 border-black pb-4 dark:border-white/20 md:hidden">
+          <img :src="logoUrl" alt="Logo Runut" class="h-8 w-8 dark:border dark:border-white/30" />
           <span class="text-base font-black uppercase tracking-tighter">Runut</span>
         </div>
 
@@ -90,19 +90,19 @@ function submitRegister() {
 
         <p
           v-if="route.query.redirect"
-          class="mt-4 border-l-4 border-[#FF3000] bg-[#F2F2F2] px-3 py-2.5 text-xs font-medium text-black"
+          class="mt-4 border-l-4 border-[#FF3000] bg-[#F2F2F2] px-3 py-2.5 text-xs font-medium text-black dark:bg-white/10 dark:text-white"
         >
           Masuk terlebih dahulu untuk membuka halaman Analisis.
         </p>
 
-        <div class="mb-6 mt-5 grid grid-cols-2 border-2 border-black lg:mb-8 lg:mt-6" role="tablist">
+        <div class="mb-6 mt-5 grid grid-cols-2 border-2 border-black dark:border-white/25 lg:mb-8 lg:mt-6" role="tablist">
           <button
             role="tab"
             :aria-selected="mode === 'masuk'"
             @click="switchMode('masuk')"
             :class="[
               'min-h-[44px] text-xs font-bold uppercase tracking-widest',
-              mode === 'masuk' ? 'bg-black text-white' : 'bg-white hover:bg-[#F2F2F2]',
+              mode === 'masuk' ? 'bg-black text-white dark:bg-white dark:text-black' : 'bg-white hover:bg-[#F2F2F2] dark:bg-transparent dark:hover:bg-white/10',
             ]"
           >
             Masuk
@@ -112,8 +112,8 @@ function submitRegister() {
             :aria-selected="mode === 'daftar'"
             @click="switchMode('daftar')"
             :class="[
-              'min-h-[44px] border-l-2 border-black text-xs font-bold uppercase tracking-widest',
-              mode === 'daftar' ? 'bg-black text-white' : 'bg-white hover:bg-[#F2F2F2]',
+              'min-h-[44px] border-l-2 border-black text-xs font-bold uppercase tracking-widest dark:border-white/25',
+              mode === 'daftar' ? 'bg-black text-white dark:bg-white dark:text-black' : 'bg-white hover:bg-[#F2F2F2] dark:bg-transparent dark:hover:bg-white/10',
             ]"
           >
             Daftar
@@ -122,7 +122,7 @@ function submitRegister() {
 
         <div v-if="mode === 'masuk'">
           <h1 class="text-2xl font-black uppercase tracking-tighter lg:text-3xl">Masuk</h1>
-          <p class="mb-6 mt-1 text-sm text-black/60 lg:mb-8 lg:mt-2">
+          <p class="mb-6 mt-1 text-sm text-black/60 dark:text-white/60 lg:mb-8 lg:mt-2">
             Gunakan akun dummy yang sudah terisi atau isi email bebas untuk masuk.
           </p>
           <form class="space-y-4" @submit.prevent="submitLogin">
@@ -134,7 +134,7 @@ function submitRegister() {
 
         <div v-else>
           <h1 class="text-2xl font-black uppercase tracking-tighter lg:text-3xl">Buat Akun</h1>
-          <p class="mb-6 mt-1 text-sm text-black/60 lg:mb-8 lg:mt-2">Gratis dan selesai dalam waktu kurang dari satu menit.</p>
+          <p class="mb-6 mt-1 text-sm text-black/60 dark:text-white/60 lg:mb-8 lg:mt-2">Gratis dan selesai dalam waktu kurang dari satu menit.</p>
           <form class="space-y-4" @submit.prevent="submitRegister">
             <FormInput v-model="reg.name" label="Nama" icon="fa-user" placeholder="Nama lengkap" :error="err.name" />
             <FormInput v-model="reg.email" label="Email" type="email" icon="fa-envelope" placeholder="nama@email.com" :error="err.email" />

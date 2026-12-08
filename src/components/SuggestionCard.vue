@@ -14,7 +14,9 @@ defineEmits(['pick', 'apply', 'dismiss'])
     @click="$emit('pick', issue.id)"
     :class="[
       'swiss-snap cursor-pointer border-2 p-4',
-      selected ? 'border-black bg-black text-white' : 'border-black bg-white hover:bg-[#F2F2F2]',
+      selected
+        ? 'border-black bg-black text-white dark:border-[#FF3000] dark:bg-[#121212] dark:text-white'
+        : 'border-black bg-white hover:bg-[#F2F2F2] dark:border-white/20 dark:bg-[#0A0A0A] dark:hover:border-white/40 dark:hover:bg-[#111111]',
     ]"
   >
     <div class="mb-2 flex items-center gap-2 text-xs">
@@ -24,9 +26,16 @@ defineEmits(['pick', 'apply', 'dismiss'])
       <i :class="['fa-solid fa-plus ml-auto transition-transform duration-200', selected && 'rotate-90 text-[#FF3000]']"></i>
     </div>
     <p class="text-sm leading-relaxed">{{ issue.message }}</p>
-    <div class="mt-3 space-y-1.5 border-t-2 pt-3 text-sm" :class="selected ? 'border-white/30' : 'border-black/10'">
+    <div class="mt-3 space-y-1.5 border-t-2 pt-3 text-sm" :class="selected ? 'border-white/30 dark:border-white/15' : 'border-black/10 dark:border-white/10'">
       <p class="text-[#FF3000] line-through decoration-2">{{ issue.text }}</p>
-      <p class="border-2 border-black bg-black px-2 py-1 font-medium text-white" :class="selected && '!border-white'">
+      <p
+        class="border-2 px-2 py-1 font-medium"
+        :class="
+          selected
+            ? 'border-white bg-black text-white dark:border-white/30 dark:bg-black dark:text-white'
+            : 'border-black bg-black text-white dark:border-white/20 dark:bg-black dark:text-white'
+        "
+      >
         {{ issue.suggestion }}
       </p>
     </div>
@@ -38,7 +47,7 @@ defineEmits(['pick', 'apply', 'dismiss'])
           'swiss-snap flex-1 border-2 px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest',
           selected
             ? 'border-[#FF3000] bg-[#FF3000] text-white hover:bg-white hover:border-white hover:text-black'
-            : 'border-black bg-black text-white hover:border-[#FF3000] hover:bg-[#FF3000]',
+            : 'border-black bg-black text-white hover:border-[#FF3000] hover:bg-[#FF3000] dark:border-white dark:bg-white dark:text-black dark:hover:border-[#FF3000] dark:hover:bg-[#FF3000] dark:hover:text-white',
         ]"
       >
         <i class="fa-solid fa-check mr-1"></i>Terapkan
@@ -50,7 +59,7 @@ defineEmits(['pick', 'apply', 'dismiss'])
           'swiss-snap border-2 px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest',
           selected
             ? 'border-white/40 text-white hover:border-white hover:bg-white hover:text-black'
-            : 'border-black bg-white text-black hover:bg-black hover:text-white',
+            : 'border-black bg-white text-black hover:bg-black hover:text-white dark:border-white/25 dark:bg-transparent dark:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-black',
         ]"
       >
         Abaikan

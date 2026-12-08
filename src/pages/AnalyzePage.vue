@@ -201,10 +201,10 @@ async function copyAnalyzedText() {
           <h1 class="mt-4 text-3xl font-black uppercase leading-[0.95] tracking-tighter md:text-4xl lg:text-6xl lg:leading-[0.9]">
             Periksa tulisan Anda
           </h1>
-          <p class="mt-3 text-sm text-black/70 lg:mt-4 lg:text-base">
+          <p class="mt-3 text-sm text-black/70 dark:text-white/70 lg:mt-4 lg:text-base">
             Tulis atau tempel teks pada kolom di bawah, lalu tekan tombol Analisis. Hasil pemeriksaan akan muncul di halaman ini.
           </p>
-          <div class="swiss-dots mt-6 hidden border-2 border-black bg-[#F2F2F2] p-5 md:block lg:mt-8 lg:p-6">
+          <div class="swiss-dots mt-6 hidden border-2 border-black bg-[#F2F2F2] p-5 dark:border-white/20 dark:bg-[#080808] md:block lg:mt-8 lg:p-6">
             <p class="font-mono text-xs uppercase tracking-widest text-[#FF3000]">Ketentuan</p>
             <ul class="mt-3 space-y-2 text-xs font-bold uppercase tracking-wide lg:text-sm">
               <li class="flex gap-2"><span class="text-[#FF3000]">■</span> Minimal 20 kata</li>
@@ -215,41 +215,41 @@ async function copyAnalyzedText() {
         </div>
 
         <BaseCard class="flex flex-col">
-          <div class="border-b-2 border-black p-4 lg:p-6">
+          <div class="border-b-2 border-black p-4 dark:border-white/20 lg:p-6">
             <input
               v-model="title"
               type="text"
               placeholder="JUDUL NASKAH…"
-              class="w-full bg-transparent text-base font-black uppercase tracking-tight placeholder:text-black/30 focus:outline-none md:text-lg lg:text-xl"
+              class="w-full bg-transparent text-base font-black uppercase tracking-tight placeholder:text-black/30 focus:outline-none dark:placeholder:text-white/30 md:text-lg lg:text-xl"
             />
           </div>
           <textarea
             v-model="text"
             rows="9"
             placeholder="Tulis atau tempel naskah berbahasa Indonesia di sini (minimal 20 kata)…"
-            class="w-full flex-1 resize-none bg-transparent p-4 text-sm leading-7 placeholder:text-black/35 focus:outline-none lg:resize-y lg:p-6 lg:text-[15px]"
+            class="w-full flex-1 resize-none bg-transparent p-4 text-sm leading-7 placeholder:text-black/35 focus:outline-none dark:placeholder:text-white/30 lg:resize-y lg:p-6 lg:text-[15px]"
           ></textarea>
           <p
             v-if="errorMsg"
             role="alert"
-            class="border-t-2 border-black bg-[#FF3000] px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-white lg:px-6"
+            class="border-t-2 border-black bg-[#FF3000] px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-white dark:border-white/20 lg:px-6"
           >
             <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>{{ errorMsg }}
           </p>
-          <div class="flex flex-col gap-3 border-t-2 border-black p-4 sm:flex-row sm:items-center sm:justify-between lg:p-6">
+          <div class="flex flex-col gap-3 border-t-2 border-black p-4 dark:border-white/20 sm:flex-row sm:items-center sm:justify-between lg:p-6">
             <div class="flex items-center justify-between gap-2 sm:justify-start">
               <div class="flex items-center gap-2">
                 <button
                   type="button"
                   @click="fillSampleText"
-                  class="swiss-snap inline-flex min-h-[40px] items-center border-2 border-black bg-white px-3 py-2 text-xs font-bold uppercase tracking-widest text-black hover:bg-black hover:text-white lg:min-h-[44px]"
+                  class="swiss-snap inline-flex min-h-[40px] items-center border-2 border-black bg-white px-3 py-2 text-xs font-bold uppercase tracking-widest text-black hover:bg-black hover:text-white dark:border-white/25 dark:bg-[#0D0D0D] dark:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-black lg:min-h-[44px]"
                 >
                   <i class="fa-regular fa-file-lines mr-1.5"></i>Isi Teks
                 </button>
                 <button
                   type="button"
                   @click="clearForm"
-                  class="swiss-snap inline-flex min-h-[40px] items-center border-2 border-transparent px-3 py-2 text-xs font-bold uppercase tracking-widest text-black/60 hover:border-black hover:text-black lg:min-h-[44px]"
+                  class="swiss-snap inline-flex min-h-[40px] items-center border-2 border-transparent px-3 py-2 text-xs font-bold uppercase tracking-widest text-black/60 hover:border-black hover:text-black dark:text-white/60 dark:hover:border-white/35 dark:hover:text-white lg:min-h-[44px]"
                 >
                   Bersihkan
                 </button>
@@ -279,31 +279,15 @@ async function copyAnalyzedText() {
 
     <!-- Hasil Analisis -->
     <section v-if="activeResult" ref="resultSection" class="mx-auto max-w-6xl px-4 pb-12 sm:px-6 md:pb-14 lg:pb-16">
-      <div class="border-t-4 border-black pt-8 lg:pt-10">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <SectionHeading>Hasil Analisis</SectionHeading>
-            <h2 class="mt-3 max-w-3xl text-2xl font-black uppercase leading-tight tracking-tighter md:text-4xl md:leading-[0.95] lg:mt-4 lg:text-6xl">
-              {{ activeResult.title }}
-            </h2>
-            <p class="mt-2 font-mono text-[11px] uppercase tracking-widest text-black/60 md:text-xs lg:mt-3">
-              {{ activeResult.words }} kata · {{ activeResult.sentences }} kalimat · {{ activeResult.issues.length }} temuan
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <BaseButton
-              v-if="activeResult.issues.length"
-              variant="accent"
-              size="sm"
-              @click="applyAllIssues"
-            >
-              <i class="fa-solid fa-check-double"></i> Terapkan Semua
-            </BaseButton>
-            <BaseButton variant="secondary" size="sm" @click="copyAnalyzedText">
-              <i :class="['fa-regular', copied ? 'fa-circle-check' : 'fa-copy']"></i>
-              {{ copied ? 'Tersalin' : 'Salin Teks' }}
-            </BaseButton>
-          </div>
+      <div class="border-t-4 border-black pt-8 dark:border-t-2 dark:border-white/20 lg:pt-10">
+        <div>
+          <SectionHeading>Hasil Analisis</SectionHeading>
+          <h2 class="mt-3 max-w-4xl text-2xl font-black uppercase leading-tight tracking-tighter md:text-4xl md:leading-[0.95] lg:mt-4 lg:text-6xl">
+            {{ activeResult.title }}
+          </h2>
+          <p class="mt-2 font-mono text-[11px] uppercase tracking-widest text-black/60 dark:text-white/60 md:text-xs lg:mt-3">
+            {{ activeResult.words }} kata · {{ activeResult.sentences }} kalimat · {{ activeResult.issues.length }} temuan
+          </p>
         </div>
 
         <div class="mt-6 grid gap-6 lg:mt-8 lg:grid-cols-[7fr_5fr]">
@@ -311,33 +295,33 @@ async function copyAnalyzedText() {
             <BaseCard class="p-5 md:p-6 lg:p-8">
               <ScoreRing :score="activeResult.score" />
               <div class="mt-5 grid grid-cols-2 gap-3 md:mt-6 md:gap-4">
-                <div class="border-2 border-black p-3 md:p-4">
+                <div class="border-2 border-black p-3 dark:border-white/20 dark:bg-[#0D0D0D] md:p-4">
                   <p class="font-mono text-[10px] uppercase tracking-widest text-[#FF3000] md:text-xs">
                     <i class="fa-solid fa-clone mr-1 md:mr-1.5"></i>Kemiripan Teks
                   </p>
                   <p class="mt-1 text-2xl font-black tracking-tighter md:mt-2 md:text-3xl lg:text-4xl">
                     {{ activeResult.similarityPct }}<span class="text-base md:text-lg">%</span>
                   </p>
-                  <p class="mt-1 hidden text-xs text-black/60 sm:block">Estimasi kemiripan antarbagian</p>
+                  <p class="mt-1 hidden text-xs text-black/60 dark:text-white/60 sm:block">Estimasi kemiripan antarbagian</p>
                 </div>
-                <div class="border-2 border-black p-3 md:p-4">
+                <div class="border-2 border-black p-3 dark:border-white/20 dark:bg-[#0D0D0D] md:p-4">
                   <p class="font-mono text-[10px] uppercase tracking-widest text-[#FF3000] md:text-xs">
                     <i class="fa-solid fa-robot mr-1 md:mr-1.5"></i>Indikasi AI
                   </p>
                   <p class="mt-1 text-2xl font-black tracking-tighter md:mt-2 md:text-3xl lg:text-4xl">
                     {{ activeResult.aiPct }}<span class="text-base md:text-lg">%</span>
                   </p>
-                  <p class="mt-1 hidden bg-black px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-widest text-white sm:inline-block">
+                  <p class="mt-1 hidden bg-black px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-widest text-white dark:bg-white dark:text-black sm:inline-block">
                     {{ activeResult.aiLevel }}
                   </p>
                 </div>
               </div>
-              <div v-if="activeResult.summary.length" class="mt-5 border-t-2 border-black pt-5 md:mt-6 md:pt-6">
-                <div class="border-2 border-black">
+              <div v-if="activeResult.summary.length" class="mt-5 border-t-2 border-black pt-5 dark:border-white/20 md:mt-6 md:pt-6">
+                <div class="border-2 border-black dark:border-white/20">
                   <div
                     v-for="s in activeResult.summary"
                     :key="s.type"
-                    class="flex items-center gap-3 border-b-2 border-black px-3 py-2.5 last:border-b-0 md:gap-4 md:px-4 md:py-3"
+                    class="flex items-center gap-3 border-b-2 border-black px-3 py-2.5 last:border-b-0 dark:border-white/15 md:gap-4 md:px-4 md:py-3"
                   >
                     <span class="font-mono text-xs font-medium text-[#FF3000]">{{ CATEGORIES[s.type].num }}</span>
                     <i :class="['fa-solid w-4 text-sm', CATEGORIES[s.type].icon]"></i>
@@ -348,50 +332,67 @@ async function copyAnalyzedText() {
               </div>
             </BaseCard>
 
-            <BaseCard class="p-5 md:p-6 lg:p-8">
-              <div class="mb-3 flex items-center justify-between lg:mb-4">
-                <p class="font-mono text-xs uppercase tracking-widest text-[#FF3000]">Teks Dengan Sorotan</p>
-                <span class="font-mono text-[10px] uppercase tracking-widest text-black/50">Klik sorotan untuk memilih saran</span>
+            <BaseCard>
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-black px-5 py-3 dark:border-white/20 md:px-6 lg:px-8">
+                <p class="font-mono text-xs font-bold uppercase tracking-widest text-[#FF3000]">Teks Dengan Sorotan</p>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-black/50 dark:text-white/50">Klik sorotan untuk memilih saran</span>
               </div>
-              <div class="whitespace-pre-wrap text-sm leading-7 text-black md:text-[15px] md:leading-8">
+              <div class="whitespace-pre-wrap p-5 text-sm leading-7 text-black dark:text-white md:p-6 md:text-[15px] md:leading-8 lg:p-8">
                 <template v-for="(p, idx) in highlightedParts" :key="idx">
                   <mark
                     v-if="p.issue"
                     @click="toggleSelectIssue(p.issue.id)"
                     :class="[
                       'swiss-mark',
-                      selectedIssueId === p.issue.id ? '!bg-[#FF3000] !text-white' : 'bg-transparent hover:bg-black hover:text-white',
+                      selectedIssueId === p.issue.id ? '!bg-[#FF3000] !text-white' : 'bg-transparent hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black',
                     ]"
                   >{{ p.text }}</mark>
                   <span v-else>{{ p.text }}</span>
                 </template>
+              </div>
+              <div class="flex flex-col gap-3 border-t-2 border-black bg-[#F2F2F2] px-5 py-3.5 dark:border-white/20 dark:bg-[#0D0D0D] sm:flex-row sm:items-center sm:justify-between md:px-6 lg:px-8">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-black/60 dark:text-white/60">
+                  {{ activeResult.words }} kata · {{ activeResult.sentences }} kalimat
+                </span>
+                <BaseButton variant="secondary" size="sm" @click="copyAnalyzedText" class="w-full sm:w-auto">
+                  <i :class="['fa-regular', copied ? 'fa-circle-check' : 'fa-copy']"></i>
+                  {{ copied ? 'Tersalin' : 'Salin Teks' }}
+                </BaseButton>
               </div>
             </BaseCard>
           </div>
 
           <aside class="lg:sticky lg:top-24 lg:self-start">
             <BaseCard>
-              <div class="flex items-center justify-between border-b-2 border-black px-4 py-3">
+              <div class="flex items-center justify-between border-b-2 border-black px-4 py-3 dark:border-white/20">
                 <h3 class="text-sm font-black uppercase tracking-tight md:text-base">Daftar Saran</h3>
                 <span class="font-mono text-[11px] uppercase tracking-widest text-[#FF3000]">
                   {{ activeResult.issues.length }} Temuan
                 </span>
               </div>
-              <div v-if="activeResult.issues.length" class="grid gap-3 p-4 md:grid-cols-2 lg:grid-cols-1">
-                <SuggestionCard
-                  v-for="i in activeResult.issues"
-                  :key="i.id"
-                  :issue="i"
-                  :selected="selectedIssueId === i.id"
-                  @pick="toggleSelectIssue"
-                  @apply="applyIssue"
-                  @dismiss="dismissIssue"
-                />
-              </div>
+              <template v-if="activeResult.issues.length">
+                <div class="grid gap-3 p-4 md:grid-cols-2 lg:grid-cols-1">
+                  <SuggestionCard
+                    v-for="i in activeResult.issues"
+                    :key="i.id"
+                    :issue="i"
+                    :selected="selectedIssueId === i.id"
+                    @pick="toggleSelectIssue"
+                    @apply="applyIssue"
+                    @dismiss="dismissIssue"
+                  />
+                </div>
+                <div class="border-t-2 border-black bg-[#F2F2F2] p-4 dark:border-white/20 dark:bg-[#0D0D0D]">
+                  <BaseButton variant="accent" size="sm" @click="applyAllIssues" class="w-full">
+                    <i class="fa-solid fa-check-double"></i>
+                    Terapkan Semua ({{ activeResult.issues.length }})
+                  </BaseButton>
+                </div>
+              </template>
               <div v-else class="p-6 text-center">
                 <i class="fa-solid fa-circle-check text-2xl text-[#FF3000]"></i>
                 <p class="mt-2 text-sm font-black uppercase tracking-tight">Tulisan sudah runut!</p>
-                <p class="mt-1 text-xs text-black/60">Tidak ada temuan yang tersisa pada naskah ini.</p>
+                <p class="mt-1 text-xs text-black/60 dark:text-white/60">Tidak ada temuan yang tersisa pada naskah ini.</p>
               </div>
             </BaseCard>
           </aside>

@@ -12,7 +12,7 @@ import BaseCard from '../components/BaseCard.vue'
         Kenapa ada Runut?
       </h1>
       <div class="mt-6 grid gap-6 md:mt-8 md:grid-cols-2 lg:grid-cols-[7fr_5fr] lg:gap-8">
-        <div class="space-y-4 text-sm leading-7 text-black/80 lg:space-y-5 lg:text-[15px] lg:leading-8">
+        <div class="space-y-4 text-sm leading-7 text-black/80 dark:text-white/80 lg:space-y-5 lg:text-[15px] lg:leading-8">
           <p>
             Runut adalah alat bantu untuk memeriksa pola tulisan berbahasa Indonesia.
             Cukup tempel teks, sistem akan menandai bagian yang perlu perhatian beserta saran perbaikannya.
@@ -35,7 +35,7 @@ import BaseCard from '../components/BaseCard.vue'
         </div>
 
         <div class="flex flex-col gap-4">
-          <div class="border-4 border-black bg-black p-5 text-white md:p-6 lg:p-8">
+          <div class="border-4 border-black bg-black p-5 text-white dark:border-2 dark:border-white/20 dark:border-t-4 dark:border-t-[#FF3000] dark:bg-[#0A0A0A] md:p-6 lg:p-8">
             <p class="font-mono text-xs uppercase tracking-widest text-[#FF3000]">Prinsip</p>
             <ul class="mt-4 space-y-3 text-sm lg:space-y-4">
               <li class="flex gap-3">
@@ -62,31 +62,31 @@ import BaseCard from '../components/BaseCard.vue'
             </ul>
           </div>
 
-          <div class="swiss-dots border-2 border-black bg-[#F2F2F2] p-5 lg:p-6">
+          <div class="swiss-dots border-2 border-black bg-[#F2F2F2] p-5 dark:border-white/20 dark:bg-[#080808] lg:p-6">
             <p class="font-mono text-xs uppercase tracking-widest">Mulai dari sini</p>
             <p class="mt-1 font-black uppercase tracking-tight lg:mt-2">Periksa tulisan sebelum dikumpulkan</p>
-            <p class="mt-1 text-sm text-black/60">Tempel teks, tinjau sarannya, dan lihat ringkasan hasilnya.</p>
+            <p class="mt-1 text-sm text-black/60 dark:text-white/60">Tempel teks, tinjau sarannya, dan lihat ringkasan hasilnya.</p>
             <BaseButton to="/analisis" class="mt-4 w-full sm:w-auto">Mulai analisis</BaseButton>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="border-t-4 border-black bg-[#F2F2F2]">
+    <section class="border-t-4 border-black bg-[#F2F2F2] dark:border-t-2 dark:border-white/20 dark:bg-[#060606]">
       <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-12 lg:py-16">
         <SectionHeading>Latar Belakang</SectionHeading>
         <div class="mt-4 grid items-end gap-4 lg:mt-6 lg:grid-cols-[5fr_7fr] lg:gap-8">
           <h2 class="text-3xl font-black uppercase leading-[0.95] tracking-tighter md:text-4xl lg:text-6xl">
             Alasan Web Ini Dibuat
           </h2>
-          <p class="text-sm text-black/70 lg:pb-1 lg:text-base">
+          <p class="text-sm text-black/70 dark:text-white/70 lg:pb-1 lg:text-base">
             Masalah yang sering terjadi di perkuliahan dan cara Runut membantu.
           </p>
         </div>
         <div class="mt-6 grid gap-4 md:grid-cols-2 lg:mt-8">
           <BaseCard class="p-5 md:p-6 lg:p-8">
             <p class="font-mono text-xs uppercase tracking-widest text-[#FF3000]">01 / Kondisi Saat Ini</p>
-            <div class="mt-3 space-y-4 text-sm leading-7 text-black/80 lg:mt-4 lg:text-[15px] lg:leading-8">
+            <div class="mt-3 space-y-4 text-sm leading-7 text-black/80 dark:text-white/80 lg:mt-4 lg:text-[15px] lg:leading-8">
               <p>
                 Penggunaan AI generatif semakin umum untuk menyusun laporan, esai, dan paper. Prosesnya cepat,
                 tetapi di lingkungan perkuliahan hal ini menimbulkan persoalan baru.
@@ -99,7 +99,7 @@ import BaseCard from '../components/BaseCard.vue'
           </BaseCard>
           <BaseCard class="p-5 md:p-6 lg:p-8">
             <p class="font-mono text-xs uppercase tracking-widest text-[#FF3000]">02 / Peran Runut</p>
-            <div class="mt-3 space-y-4 text-sm leading-7 text-black/80 lg:mt-4 lg:text-[15px] lg:leading-8">
+            <div class="mt-3 space-y-4 text-sm leading-7 text-black/80 dark:text-white/80 lg:mt-4 lg:text-[15px] lg:leading-8">
               <p>
                 Runut membantu penulis memeriksa naskahnya sendiri sebelum dikumpulkan. Bagian yang terdengar kaku,
                 generik, atau menyerupai pola teks AI ditandai lebih awal agar dapat diperbaiki dengan bahasa sendiri.
