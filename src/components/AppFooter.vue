@@ -30,14 +30,14 @@ import logoUrl from '/images/logo.svg'
       <div>
         <p class="font-mono text-xs uppercase tracking-widest text-[#FF3000]">Kontak</p>
         <div class="mt-4 flex gap-2">
-          <a href="#/analisis" aria-label="Halaman Analisis" class="flex h-11 w-11 items-center justify-center border-2 border-white/30 transition-colors duration-150 hover:border-[#FF3000] hover:bg-[#FF3000]">
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <a href="https://github.com/Daburbf/RUNUT" target="_blank" rel="noopener noreferrer" aria-label="GitHub Runut" title="GitHub" class="flex h-11 w-11 items-center justify-center border-2 border-white/30 transition-colors duration-150 hover:border-[#FF3000] hover:bg-[#FF3000]">
+            <i class="fa-brands fa-github text-lg"></i>
           </a>
-          <a href="#/riwayat" aria-label="Riwayat Pemeriksaan" class="flex h-11 w-11 items-center justify-center border-2 border-white/30 transition-colors duration-150 hover:border-[#FF3000] hover:bg-[#FF3000]">
-            <i class="fa-regular fa-file-lines"></i>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram Runut" title="Instagram" class="flex h-11 w-11 items-center justify-center border-2 border-white/30 transition-colors duration-150 hover:border-[#FF3000] hover:bg-[#FF3000]">
+            <i class="fa-brands fa-instagram text-lg"></i>
           </a>
-          <a href="#/tentang" aria-label="Tentang Runut" class="flex h-11 w-11 items-center justify-center border-2 border-white/30 transition-colors duration-150 hover:border-[#FF3000] hover:bg-[#FF3000]">
-            <i class="fa-solid fa-circle-info"></i>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Runut" title="LinkedIn" class="flex h-11 w-11 items-center justify-center border-2 border-white/30 transition-colors duration-150 hover:border-[#FF3000] hover:bg-[#FF3000]">
+            <i class="fa-brands fa-linkedin-in text-lg"></i>
           </a>
         </div>
         <p class="mt-4 font-mono text-[11px] uppercase tracking-widest text-white/40">halo@runut.id</p>

@@ -293,7 +293,7 @@ async function copyAnalyzedText() {
         <div class="mt-6 grid gap-6 lg:mt-8 lg:grid-cols-[7fr_5fr]">
           <div class="flex flex-col gap-5 md:gap-6">
             <BaseCard class="p-5 md:p-6 lg:p-8">
-              <ScoreRing :score="activeResult.score" />
+              <ScoreRing :key="activeResult.id" :score="activeResult.score" />
               <div class="mt-5 grid grid-cols-2 gap-3 md:mt-6 md:gap-4">
                 <div class="border-2 border-black p-3 dark:border-white/20 dark:bg-[#0D0D0D] md:p-4">
                   <p class="font-mono text-[10px] uppercase tracking-widest text-[#FF3000] md:text-xs">
