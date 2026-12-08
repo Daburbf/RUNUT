@@ -23,7 +23,7 @@ import logoUrl from '/images/logo.svg'
           <li><router-link to="/" class="hover:text-[#FF3000]">Beranda</router-link></li>
           <li><router-link to="/tentang" class="hover:text-[#FF3000]">Tentang</router-link></li>
           <li v-if="currentUser"><router-link to="/analisis" class="hover:text-[#FF3000]">Analisis</router-link></li>
-          <li><router-link to="/riwayat" class="hover:text-[#FF3000]">Riwayat</router-link></li>
+          <li v-if="currentUser"><router-link to="/riwayat" class="hover:text-[#FF3000]">Riwayat</router-link></li>
         </ul>
       </nav>
 

@@ -1,13 +1,21 @@
 <script setup>
-import { ref, computed } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, computed, watchEffect } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import SectionHeading from '../components/SectionHeading.vue'
 import BaseCard from '../components/BaseCard.vue'
 import BaseButton from '../components/BaseButton.vue'
 import { CATEGORIES } from '../assets/dummyData'
 import { historyDocs, deleteHistoryDoc } from '../assets/dummyStore'
+import { currentUser } from '../assets/auth'
 
+const route = useRoute()
 const router = useRouter()
+
+watchEffect(() => {
+  if (!currentUser.value) {
+    router.replace({ path: '/masuk', query: { mode: 'masuk', redirect: route.fullPath || '/riwayat' } })
+  }
+})
 const q = ref('')
 const expandedId = ref(null)
 const previewDoc = ref(null)

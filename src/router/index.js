@@ -10,7 +10,12 @@ const routes = [
     component: () => import('../pages/AnalyzePage.vue'),
     meta: { requiresAuth: true },
   },
-  { path: '/riwayat', name: 'history', component: () => import('../pages/HistoryPage.vue') },
+  {
+    path: '/riwayat',
+    name: 'history',
+    component: () => import('../pages/HistoryPage.vue'),
+    meta: { requiresAuth: true },
+  },
   { path: '/masuk', name: 'auth', component: () => import('../pages/AuthPage.vue') },
   { path: '/daftar', redirect: { path: '/masuk', query: { mode: 'daftar' } } },
   { path: '/:pathMatch(.*)*', redirect: '/' },

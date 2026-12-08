@@ -15,11 +15,12 @@ const links = computed(() => {
   const base = [
     { to: '/', label: 'Beranda', num: '01' },
     { to: '/tentang', label: 'Tentang', num: '02' },
-    { to: '/riwayat', label: 'Riwayat', num: '03' },
   ]
   if (currentUser.value) {
-    base.splice(2, 0, { to: '/analisis', label: 'Analisis', num: '03' })
-    base[3].num = '04'
+    base.push(
+      { to: '/analisis', label: 'Analisis', num: '03' },
+      { to: '/riwayat', label: 'Riwayat', num: '04' }
+    )
   }
   return base
 })

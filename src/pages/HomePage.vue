@@ -3,6 +3,7 @@ import BaseButton from '../components/BaseButton.vue'
 import SectionHeading from '../components/SectionHeading.vue'
 import BaseCard from '../components/BaseCard.vue'
 import { CATEGORIES, STEPS } from '../assets/dummyData'
+import { currentUser } from '../assets/auth'
 import yunaniUrl from '/images/yunani.png'
 
 const categoryKeys = Object.keys(CATEGORIES)
@@ -120,7 +121,7 @@ const categoryKeys = Object.keys(CATEGORIES)
         </p>
         <div class="mt-6 flex flex-col gap-3 sm:flex-row md:mt-7 lg:mt-8">
           <BaseButton to="/analisis" variant="accent" size="lg" class="w-full sm:w-auto">Lihat Analisis</BaseButton>
-          <BaseButton to="/riwayat" variant="ghost" size="lg" class="w-full !border-white !text-white hover:!bg-white hover:!text-black sm:w-auto">
+          <BaseButton v-if="currentUser" to="/riwayat" variant="ghost" size="lg" class="w-full !border-white !text-white hover:!bg-white hover:!text-black sm:w-auto">
             Lihat Riwayat
           </BaseButton>
         </div>

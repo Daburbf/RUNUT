@@ -92,7 +92,7 @@ function submitRegister() {
           v-if="route.query.redirect"
           class="mt-4 border-l-4 border-[#FF3000] bg-[#F2F2F2] px-3 py-2.5 text-xs font-medium text-black dark:bg-white/10 dark:text-white"
         >
-          Masuk terlebih dahulu untuk membuka halaman Analisis.
+          Masuk terlebih dahulu untuk membuka halaman {{ String(route.query.redirect).startsWith('/riwayat') ? 'Riwayat' : 'Analisis' }}.
         </p>
 
         <div class="mb-6 mt-5 grid grid-cols-2 border-2 border-black dark:border-white/25 lg:mb-8 lg:mt-6" role="tablist">
