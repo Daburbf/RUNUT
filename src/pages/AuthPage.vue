@@ -56,6 +56,12 @@ function submitRegister() {
   loginDummy(f.email, f.name)
   goAfterAuth()
 }
+
+function submitGoogleAuth() {
+  err.value = {}
+  loginDummy('juan@gmail.com', 'Juan')
+  goAfterAuth()
+}
 </script>
 
 <template>
@@ -130,6 +136,24 @@ function submitRegister() {
             <FormInput v-model="login.password" label="Kata Sandi" type="password" icon="fa-lock" placeholder="••••••••" :error="err.password" />
             <BaseButton type="submit" class="w-full">Masuk</BaseButton>
           </form>
+          <div class="my-5 flex items-center gap-3">
+            <span class="h-px flex-1 bg-black/20 dark:bg-white/20"></span>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-black/50 dark:text-white/50">atau</span>
+            <span class="h-px flex-1 bg-black/20 dark:bg-white/20"></span>
+          </div>
+          <button
+            type="button"
+            @click="submitGoogleAuth"
+            class="swiss-snap flex min-h-[44px] w-full items-center justify-center gap-3 border-2 border-black bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-black hover:bg-black hover:text-white dark:border-white/25 dark:bg-[#0D0D0D] dark:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-black"
+          >
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65Z" />
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.29v3.1A12 12 0 0 0 12 24Z" />
+              <path fill="#FBBC05" d="M5.28 14.29A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.29V6.61H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.39l3.99-3.1Z" />
+              <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.61l3.99 3.1c.95-2.84 3.6-4.96 6.72-4.96Z" />
+            </svg>
+            Masuk dengan Google
+          </button>
         </div>
 
         <div v-else>
@@ -142,6 +166,24 @@ function submitRegister() {
             <FormInput v-model="reg.confirm" label="Konfirmasi Kata Sandi" type="password" icon="fa-lock" placeholder="Ulangi kata sandi" :error="err.confirm" />
             <BaseButton type="submit" class="w-full">Daftar</BaseButton>
           </form>
+          <div class="my-5 flex items-center gap-3">
+            <span class="h-px flex-1 bg-black/20 dark:bg-white/20"></span>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-black/50 dark:text-white/50">atau</span>
+            <span class="h-px flex-1 bg-black/20 dark:bg-white/20"></span>
+          </div>
+          <button
+            type="button"
+            @click="submitGoogleAuth"
+            class="swiss-snap flex min-h-[44px] w-full items-center justify-center gap-3 border-2 border-black bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-black hover:bg-black hover:text-white dark:border-white/25 dark:bg-[#0D0D0D] dark:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-black"
+          >
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65Z" />
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.29v3.1A12 12 0 0 0 12 24Z" />
+              <path fill="#FBBC05" d="M5.28 14.29A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.29V6.61H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.39l3.99-3.1Z" />
+              <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.61l3.99 3.1c.95-2.84 3.6-4.96 6.72-4.96Z" />
+            </svg>
+            Daftar dengan Google
+          </button>
         </div>
       </div>
     </div>

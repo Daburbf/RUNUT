@@ -362,16 +362,16 @@ async function copyAnalyzedText() {
             </BaseCard>
           </div>
 
-          <aside class="lg:sticky lg:top-24 lg:self-start">
-            <BaseCard>
-              <div class="flex items-center justify-between border-b-2 border-black px-4 py-3 dark:border-white/20">
+          <aside class="lg:relative">
+            <BaseCard class="flex flex-col lg:absolute lg:inset-0">
+              <div class="flex shrink-0 items-center justify-between border-b-2 border-black px-4 py-3 dark:border-white/20">
                 <h3 class="text-sm font-black uppercase tracking-tight md:text-base">Daftar Saran</h3>
                 <span class="font-mono text-[11px] uppercase tracking-widest text-[#FF3000]">
                   {{ activeResult.issues.length }} Temuan
                 </span>
               </div>
               <template v-if="activeResult.issues.length">
-                <div class="grid gap-3 p-4 md:grid-cols-2 lg:grid-cols-1">
+                <div class="grid content-start gap-3 p-4 md:grid-cols-2 lg:min-h-0 lg:flex-1 lg:grid-cols-1 lg:overflow-y-auto">
                   <SuggestionCard
                     v-for="i in activeResult.issues"
                     :key="i.id"
@@ -382,14 +382,14 @@ async function copyAnalyzedText() {
                     @dismiss="dismissIssue"
                   />
                 </div>
-                <div class="border-t-2 border-black bg-[#F2F2F2] p-4 dark:border-white/20 dark:bg-[#0D0D0D]">
+                <div class="shrink-0 border-t-2 border-black bg-[#F2F2F2] p-4 dark:border-white/20 dark:bg-[#0D0D0D]">
                   <BaseButton variant="accent" size="sm" @click="applyAllIssues" class="w-full">
                     <i class="fa-solid fa-check-double"></i>
                     Terapkan Semua ({{ activeResult.issues.length }})
                   </BaseButton>
                 </div>
               </template>
-              <div v-else class="p-6 text-center">
+              <div v-else class="flex flex-1 flex-col items-center justify-center p-6 text-center">
                 <i class="fa-solid fa-circle-check text-2xl text-[#FF3000]"></i>
                 <p class="mt-2 text-sm font-black uppercase tracking-tight">Tulisan sudah runut!</p>
                 <p class="mt-1 text-xs text-black/60 dark:text-white/60">Tidak ada temuan yang tersisa pada naskah ini.</p>
