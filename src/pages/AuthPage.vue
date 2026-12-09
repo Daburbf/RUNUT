@@ -73,7 +73,7 @@ function submitRegister() {
             Periksa<br />tulisan<br />sebelum<br />dikumpulkan.
           </p>
           <p class="mt-6 hidden max-w-xs text-sm leading-relaxed text-white/70 lg:block">
-            Masuk dengan akun dummy untuk membuka halaman analisis tulisan.
+            Masuk dengan akun Anda untuk membuka halaman analisis tulisan.
           </p>
         </div>
         <p class="font-mono text-[11px] uppercase tracking-widest text-white/50">RUNUT — 2026</p>
@@ -123,7 +123,7 @@ function submitRegister() {
         <div v-if="mode === 'masuk'">
           <h1 class="text-2xl font-black uppercase tracking-tighter lg:text-3xl">Masuk</h1>
           <p class="mb-6 mt-1 text-sm text-black/60 dark:text-white/60 lg:mb-8 lg:mt-2">
-            Gunakan akun dummy yang sudah terisi atau isi email bebas untuk masuk.
+            Masukkan email dan kata sandi akun Anda untuk melanjutkan.
           </p>
           <form class="space-y-4" @submit.prevent="submitLogin">
             <FormInput v-model="login.email" label="Email" type="email" icon="fa-envelope" placeholder="nama@email.com" :error="err.email" />
